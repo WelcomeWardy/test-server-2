@@ -1,0 +1,20 @@
+version: "2.4"
+
+services:
+
+  cbom-app:
+    image: node:latest
+    working_dir: /app
+
+    volumes:
+      - ./:/app
+
+    ports:
+      - "8443:8443"
+
+    command: >
+      sh -c "
+      npm install &&
+      test -f certs/key.pem || node gen-cert.js &&
+      node server.js
+      "
